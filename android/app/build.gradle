@@ -1,6 +1,6 @@
 apply plugin: 'com.android.application'
 
-def defaultServerHost = project.findProperty("familyAlbumServerHost") ?: "10.10.11.59"
+def defaultServerHost = project.findProperty("familyAlbumServerHost") ?: "192.168.1.100"
 def defaultServerPort = project.findProperty("familyAlbumServerPort") ?: "9080"
 def defaultServerUrl = "http://${defaultServerHost}:${defaultServerPort}"
 
