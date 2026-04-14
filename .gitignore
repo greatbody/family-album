@@ -1,0 +1,27 @@
+# Build outputs
+server/data/
+server/family-album-server
+
+# Go
+server/vendor/
+
+# Uploads (keep directory, ignore contents)
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/captures/
+android/.externalNativeBuild/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

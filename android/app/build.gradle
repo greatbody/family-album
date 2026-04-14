@@ -1,0 +1,42 @@
+apply plugin: 'com.android.application'
+
+def defaultServerHost = project.findProperty("familyAlbumServerHost") ?: "10.10.11.59"
+def defaultServerPort = project.findProperty("familyAlbumServerPort") ?: "9080"
+def defaultServerUrl = "http://${defaultServerHost}:${defaultServerPort}"
+
+android {
+    compileSdkVersion 33
+    buildToolsVersion "33.0.0"
+
+    defaultConfig {
+        applicationId "com.greatbody.familyalbum"
+        minSdkVersion 19
+        targetSdkVersion 28
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "DEFAULT_SERVER_URL", "\"${defaultServerUrl}\""
+        resValue "string", "server_url_hint", defaultServerUrl
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+dependencies {
+}

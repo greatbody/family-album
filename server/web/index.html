@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>家庭相册</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>家庭相册</h1>
+      <button id="open-settings" class="icon-button" type="button" aria-label="打开设置">⚙</button>
+    </header>
+
+    <label id="upload-zone" class="upload-zone">
+      <input id="upload-input" type="file" name="photos" accept="image/*" multiple>
+      <span>拖拽照片到此处，或点击上传</span>
+      <small id="upload-status">暂无上传任务</small>
+    </label>
+
+    <section id="photo-grid" class="grid"></section>
+  </div>
+
+  <div id="settings-modal" class="modal hidden">
+    <form id="settings-form" class="modal-card">
+      <div class="modal-head">
+        <h2>播放设置</h2>
+        <button id="close-settings" class="icon-button" type="button" aria-label="关闭设置">✕</button>
+      </div>
+
+      <label><span>停留时间 (毫秒)</span><input name="display_duration" type="number" min="0" required></label>
+      <label><span>切换动画时长 (毫秒)</span><input name="transition_duration" type="number" min="0" required></label>
+      <label><span>播放顺序</span><select name="play_order"><option value="sequential">顺序播放</option><option value="random">随机播放</option></select></label>
+      <label><span>同步间隔 (毫秒)</span><input name="auto_sync_interval" type="number" min="0" required></label>
+      <label><span>适配模式</span><select name="fit_mode"><option value="contain">完整显示</option><option value="cover">铺满裁剪</option><option value="fit_width">适应宽度</option></select></label>
+
+      <button class="primary-button" type="submit">保存</button>
+    </form>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Family Album</string>
+    <string name="server_url_title">Server address</string>
+    <string name="save_button">Save</string>
+    <string name="invalid_server_url">Enter a valid server URL.</string>
+    <string name="sync_failed">Server unreachable. Retrying…</string>
+    <string name="image_load_failed">Photo failed to load.</string>
+</resources>
